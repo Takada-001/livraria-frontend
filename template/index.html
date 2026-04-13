@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../static/style.css">
+
+    <title>Cadastro de livros</title>
+</head>
+
+<body>
+    <!-- Cabeçalho de informações do sistema -->
+    <header>
+        <div class="banner-header">
+            <h1>Cadastro de Livros</h1>
+        </div>
+    </header>
+
+    <main>
+        <!-- Seção usuário -->
+        <section id="usuario" class="usuario-secao">
+            <input type="text" class="usuario-nome" id="input-nome" placeholder="Digite o seu nome">
+            <button onclick="salvarNome()" class="usuario-btn">Entrar</button>
+        </section>
+
+        <!-- Seção welcome opções -->
+        <section id="welcome" class="welcome-secao">
+            <div class="welcome-texto">
+                <h2 id="welcome-texto-ola"></h2>
+                <p>O que vamos fazer agora?</p>
+            </div>
+            <div class="welcome-opcoes">
+                <button onclick="novoLivro()" class="btn-acao">Cadastrar novo livro</button>
+                <button onclick="buscaLivro()" class="btn-acao">Buscar livro</button>
+                <button onclick="listaLivro()" class="btn-acao">Ver lista de livros</button>
+                <button onclick="removeLivro()" class="btn-acao">Remover um livro</button>
+            </div>
+        </section>
+
+        <!-- Seção novo cadastro -->
+        <section id="novo-cadastro" class="secao secao-cadastro">
+            <h2>Novo cadastro</h2>
+            <div class="cadastro-item isbn">
+                <label for="novo-isbn">ISBN</label>
+                <input type="text" id="novo-isbn" class="campo" autocomplete="off" placeholder="Digite o ISBN">
+            </div>
+            <div class="cadastro-item titulo">
+                <label for="novo-titulo">Título</label>
+                <input type="text" id="novo-titulo" class="campo" autocomplete="off"
+                    placeholder="Digite o título do livro">
+            </div>
+            <div class="cadastro-item autor">
+                <label for="novo-autor">Autor(a)</label>
+                <input type="text" id="novo-autor" class="campo" autocomplete="off"
+                    placeholder="Digite o nome do autor(a)">
+            </div>
+            <div class="cadastro-item editora">
+                <label for="novo-editora">Editora</label>
+                <input type="text" id="novo-editora" class="campo" autocomplete="off"
+                    placeholder="Digite o nome da editora">
+            </div>
+            <div class="cadastro-item ano">
+                <label for="novo-ano">Ano</label>
+                <input type="text" id="novo-ano" class="campo" autocomplete="off"
+                    placeholder="Digite o ano de publicação">
+            </div>
+            <div class="cadastro-item edicao">
+                <label for="novo-edicao">Edição</label>
+                <input type="text" id="novo-edicao" class="campo" autocomplete="off"
+                    placeholder="Digite o número da edição">
+            </div>
+            <div class="cadastro-item categoria">
+                <label for="novo-categoria">Categoria</label>
+                <select name="categoria" id="novo-categoria">
+                    <option value="Ficção">Ficção</option>
+                    <option value="Não Ficção">Não Ficção</option>
+                </select>
+            </div>
+            <div class="cadastro-item capa">
+                <label for="novo-capa">Imagem da capa (opcional)</label>
+                <input type="file" id="novo-capa" class="campo" autocomplete="off">
+            </div>
+            <button type="button" onclick="cadastraNovoLivro()" class="btn-acao">Cadastrar</button>
+        </section>
+
+        <!-- Seção busca -->
+        <section id="busca" class="secao secao-busca">
+            <h2>Buscar livro</h2>
+            <p>Por título ou autor</p>
+            <div class="cadastro-item titulo">
+                <label for="busca-titulo">Título</label>
+                <input type="text" id="busca-titulo" class="campo" autocomplete="off"
+                    placeholder="Digite o título do livro">
+            </div>
+            <div class="cadastro-item autor">
+                <label for="busca-autor">Autor(a)</label>
+                <input type="text" id="busca-autor" class="campo" autocomplete="off"
+                    placeholder="Digite o nome do autor(a)">
+            </div>
+            <button type="button" onclick="buscarLivro()" class="btn-acao">Buscar</button>
+        </section>
+
+        <!-- Seção lista de livros -->
+        <section id="listar" class="secao secao-lista">
+            <h2>Lista de livros cadastrados</h2>
+            <div class="tabela-container">
+                <table id="lista-livro" class="tabela-livros">
+                    <thead>
+                        <tr class="tabela-titulo">
+                            <th colspan="2">Título</th>
+                            <th>Autor(a)</th>
+                            <th>Editora</th>
+                            <th>Ano</th>
+                            <th>Edição</th>
+                            <th>Categoria</th>
+                            <th>ISBN</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-corpo" class="tabela-lista"></tbody>
+                </table>
+            </div>
+            <button type="button" onclick="obterLivros()" class="btn-acao">Ver todos</button>
+        </section>
+
+        <!-- Seção deletar -->
+        <section id="deletar" class="secao secao-deletar">
+            <h2>Remover livro</h2>
+            <div class="cadastro-item isbn">
+                <label for="busca-isbn">ISBN</label>
+                <input type="text" id="busca-isbn" class="campo" autocomplete="off" placeholder="Digite o ISBN">
+            </div>
+            <button type="button" onclick="confirmarLivro()" class="btn-acao">Remover</button>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 - Alessandra Takada</p>
+    </footer>
+
+    <script src="../static/style.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,257 @@
+/* variáveis globais */
+:root {
+  /*Primary colors*/
+  --black: hsl(0, 0%, 0%);
+  --white: hsl(0, 0%, 100%);
+  --light-gray: hsl(0, 5%, 82%);
+  --light-gray-2: hsl(0, 11%, 89%);
+  --gray: hsl(0, 1%, 43%);  
+
+  /* Fonts */
+  --font-text: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+    font-family: var(--font-text);
+    font-size: 1rem;  
+    display: flex;
+    flex-direction: column;   
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+main {
+  margin: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;  
+  flex: 1;
+}
+
+h1 {
+  font-weight: 700;
+  font-size: 3rem;
+  color: var(--white);
+  margin: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+/* banner cabeçalho */
+.banner-header {
+  background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/livraria.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;  
+  height: 200px;
+  width: 100%;
+  margin-bottom: 2rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* seção do unuário */
+.usuario-secao {
+  background-color: var(--black);  
+  width: 100%;
+  max-width: 500px;
+  border: none;
+  border-radius: 12px;
+  padding: 0.6rem 1rem;
+  
+  display: flex;
+  flex-direction: row;  
+  align-items: center;
+}
+
+.usuario-nome {  
+  background-color: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-weight: 500;
+  font-size: 1.1rem;
+
+  flex-grow: 1;
+}
+
+input::placeholder {
+  color: var(--white);
+  font-weight: 300;  
+}
+
+.usuario-btn {
+  background-color:var(--white);
+  color: var(--black);
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem;  
+  cursor: pointer;
+  font-weight: 700;
+}
+
+#welcome, 
+#novo-cadastro, 
+#busca, 
+#deletar,
+#listar {
+  display: none;
+}
+
+/* seção com opções/menu */
+.welcome-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.welcome-texto h2, p {
+  text-align: center;
+}
+
+.welcome-texto h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.welcome-texto p {
+  font-size: 1.3rem;
+}
+
+.welcome-opcoes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn-acao {
+  background-color: var(--white);
+  border: 2px solid var(--light-gray);
+  border-radius: 10px;
+  padding: 0.8rem;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 300;  
+
+  transition: background-color 0.3s;
+}
+
+.btn-acao:hover {
+  box-shadow: 2px 2px 10px 0px rgba(0,0,0,0.45);
+}
+
+.secao {  
+  max-width: 680px;
+  width: 100%;
+  margin: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.cadastro-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: baseline;
+}
+
+.cadastro-item label {   
+  margin-bottom: 0.3rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.cadastro-item input {
+  width: 100%;  
+  border: 1px solid var(--black);
+  outline: none;
+  padding: 0.5rem 0.8rem;
+  font-size: 1.1rem;
+  font-weight: 200;
+  color: var(--black);
+}
+
+.cadastro-item input::placeholder {
+  color: var(--gray);
+} 
+
+/* seção que lista os livros cadastrados*/
+.secao-lista {  
+  width: 100%;
+  max-width: 1200px;    
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tabela-container {   
+  width: 100%;
+  overflow-x: auto;
+  align-self: flex-start;
+}
+
+.tabela-livros {
+  border-collapse: collapse; 
+  width: 100%;
+  min-width: 850px;
+}
+
+.tabela-titulo {
+  background-color: var(--light-gray-2);  
+}
+
+th {
+  padding: 0.5rem;
+  text-align: left;
+}
+
+td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--light-gray);
+  text-align: left;
+}
+
+.capa-img {
+  width: 40px;
+  height: 60px;
+  object-fit: cover;
+  vertical-align: middle;
+}
+
+.tabela-livros td:first-child {
+  width: 50px;
+  min-width: 50px;
+  text-align: center;
+}
+
+footer {  
+  color: var(--light-gray);
+  padding: 20px;
+  text-align: center;
+  width: 100%;
+}
+
+
+@media (min-width: 768px) {
+  .welcome-opcoes {
+    flex-direction: row;
+  }  
+}
